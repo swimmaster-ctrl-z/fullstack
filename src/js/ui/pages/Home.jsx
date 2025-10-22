@@ -1,22 +1,22 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { listItems, joinItem } from "../../repository/network/service/challengesService";
 
-function Card({ it, onJoin }){
+function Card({ item, onJoin }){
   return (
     <article className="card card-feed">
       <div className="card_left">
-        <a className="author" href="#">{it.author}</a>
+        <a className="author" href="#">{item.author}</a>
 
         <div className="card_head">
-          <h3 className="title">{it.title}</h3>
-          <span className="pill pill-green pill-week">{it.weeks} week</span>
+          <h3 className="title">{item.title}</h3>
+          <span className="pill pill-green pill-week">{item.weeks} week</span>
         </div>
 
-        <p className="desc">{it.desc}</p>
+        <p className="desc">{item.desc}</p>
       </div>
 
       <div className="card_right">
-        {it.joined
+        {item.joined
           ? <button className="btn btn-success btn-pill btn-join" disabled>Joined</button>
           : <button className="btn btn-danger  btn-pill btn-join" onClick={onJoin}>Join</button>
         }
@@ -39,8 +39,8 @@ export default function Home() {
     const s = q.trim().toLowerCase();
     const byQ = !s
       ? items
-      : items.filter(it =>
-          (it.title + " " + it.desc + " " + it.author).toLowerCase().includes(s)
+      : items.filter(item =>
+          (item.title + " " + item.desc + " " + item.author).toLowerCase().includes(s)
         );
     return [...byQ].sort((a, b) => {
       if (sort === "duration") return (a.weeks || 0) - (b.weeks || 0);
@@ -75,8 +75,8 @@ export default function Home() {
         </div>
 
         <div className="feed">
-          {filtered.map(it => (
-            <Card key={it.id} it={it} onJoin={() => handleJoin(it.id)} />
+          {filtered.map(item => (
+            <Card key={item.id} item={item} onJoin={() => handleJoin(item.id)} />
           ))}
         </div>
       </div>
