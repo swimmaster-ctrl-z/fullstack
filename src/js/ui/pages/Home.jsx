@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { listItems, joinItem } from "../../repository/network/service/challengesService";
 
 function Card({ item, onJoin }){
@@ -20,7 +21,12 @@ function Card({ item, onJoin }){
           ? <button className="btn btn-success btn-pill btn-join" disabled>Joined</button>
           : <button className="btn btn-danger  btn-pill btn-join" onClick={onJoin}>Join</button>
         }
-        <button className="btn btn-success btn-pill btn-comments">View comments</button>
+        <Link
+          className="btn btn-success btn-comments btn-pill"
+          to={{ pathname: `/challenge` }}
+        >
+          View comments
+        </Link>
       </div>
     </article>
   );
