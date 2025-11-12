@@ -157,7 +157,6 @@ body { overflow: hidden; }
 }
 .auth_box{ width:min(760px, 88vw); }
 .auth_title{ color:#fff; text-align:center; font-size:44px; font-weight:800; margin:0 0 24px; }
-
 .profile-page{
   min-height:100%;
   display:flex;
