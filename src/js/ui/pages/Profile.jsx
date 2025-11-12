@@ -1,42 +1,36 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 export default function Profile(){
-  const nav = useNavigate();
+  const user = { name:"Ryan Gosling", age:25, sex:"Male", bio:"I love Calculus and Jenna Ortega" };
 
   return (
     <main>
-      <div className="container">
-        <div className="stack">
-          <div>
-            <div className="profile" style={{marginBottom:16}}>
-              <span className="avatar avatar-xl" style={{background:"#E84B3C"}}>R</span>
-              <div className="profile_info">
-                <div>Nickname: Ryan Gosling</div>
-                <div>Age: 25</div>
-                <div>Sex: Male</div>
-                <div>Bio: I love Calculus and Jenna Ortega</div>
-              </div>
-            </div>
-
-            <h2 style={{marginTop:8}}>Completed</h2>
-            <div className="progress" style={{marginTop:6}}>
-              <div className="progress_fill" style={{width:"75%"}}>
-                <span>75%</span>
-              </div>
-            </div>
+      <div className="container profile-page">
+        <div className="profile">
+          <div className="avatar avatar-xl" style={{background:"#E84B3C"}}>R</div>
+          <div className="profile_info">
+            <div><b>Nickname:</b> {user.name}</div>
+            <div><b>Age:</b> {user.age}</div>
+            <div><b>Sex:</b> {user.sex}</div>
+            <div><b>Bio:</b> {user.bio}</div>
           </div>
+        </div>
 
-          <div className="stack_grow" />
-
-          <div className="actions-row" style={{marginTop:12}}>
-            <button className="btn btn-primary btn-xl" onClick={()=>nav("/challenge-list")}>
-              Challenge’s List
-            </button>
-            <button className="btn btn-primary btn-xl" onClick={()=>nav("/create-challenge")}>
-              Create challenge
-            </button>
+        <h2 style={{margin:"20px 0 10px"}}>Completed</h2>
+        <div className="progress">
+          <div className="progress_fill" style={{width:"75%"}}>
+            <span>75%</span>
           </div>
+        </div>
+
+        <div className="profile-actions">
+          <Link to="/challenge-list" className="btn btn-primary btn-xl btn-pill btn-wide">
+            Challenge’s List
+          </Link>
+          <Link to="/create-challenge" className="btn btn-primary btn-xl btn-pill btn-wide">
+            Create challenge
+          </Link>
         </div>
       </div>
     </main>

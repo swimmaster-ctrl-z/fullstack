@@ -2,8 +2,9 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 function WeekPill({ weeks }) {
+  const w = Number(String(weeks).match(/\d+/)?.[0] ?? weeks);
   const cls =
-    weeks <= 1 ? "pill pill-week pill-outline-danger" : "pill pill-week pill-green";
+    w <= 1 ? "pill pill-week pill-danger" : "pill pill-week pill-green";
   return <span className={cls}>{weeks} week</span>;
 }
 
