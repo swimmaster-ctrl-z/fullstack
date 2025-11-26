@@ -1,5 +1,6 @@
 from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
+from django.conf import settings
 
 
 class SexChoices(models.TextChoices):
@@ -16,8 +17,12 @@ class ParticipantStatusChoices(models.TextChoices):
     COMPLETED = "completed", "Completed"
 
 
-class User(models.Model):
-    nickname = models.TextField(unique=True)
+class Profile(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+    )
+    nickname = models.CharField(max_length=50, unique=True)
     age = models.IntegerField(null=True, blank=True)
     sex = models.CharField(
         max_length=50,
@@ -27,27 +32,15 @@ class User(models.Model):
     )
     bio = models.TextField(null=True, blank=True)
     avatar_color = models.TextField(null=True, blank=True)
-    password_hash = models.TextField()
     role = models.CharField(
         max_length=50,
         choices=RoleChoices.choices,
         default=RoleChoices.USER,
     )
-    create_time = models.DateTimeField(auto_now_add=True)
-
-class Session(models.Model):
-    user = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        related_name="sessions",
-    )
-    refresh_token = models.TextField(unique=True)
-    expire_time = models.DateTimeField()
-    create_time = models.DateTimeField(auto_now_add=True)
 
 class Challenge(models.Model):
     owner = models.ForeignKey(
-        User,
+        settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="owned_challenges",
     )
@@ -65,7 +58,7 @@ class ChallengeParticipant(models.Model):
         related_name="participants",
     )
     user = models.ForeignKey(
-        User,
+        settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="challenge_participations",
     )
@@ -93,7 +86,7 @@ class Comment(models.Model):
         related_name="comments",
     )
     user = models.ForeignKey(
-        User,
+        settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
