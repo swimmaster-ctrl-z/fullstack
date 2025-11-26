@@ -48,7 +48,7 @@ class Challenge(models.Model):
     desc = models.TextField(null=True, blank=True)
     duration = models.IntegerField()
     is_private = models.BooleanField(default=False)
-    create_time = models.DateTimeField(auto_now_add=True)
+    create_time = models.ceTimeField(auto_now_add=True)
 
 
 class ChallengeParticipant(models.Model):
