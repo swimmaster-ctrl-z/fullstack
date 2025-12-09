@@ -15,7 +15,6 @@ export default function Profile(){
     <main>
       <div className="container profile-page">
         <div className="profile" style={{ marginBottom: 16 }}>
-          {/* динамика только цвет фона */}
           <span className="avatar avatar-xl" style={{ background: user.avatar_color }}>
             {user.name[0]}
           </span>
@@ -30,13 +29,13 @@ export default function Profile(){
 
         <h2 className="section-title">Completed</h2>
         <div className="progress">
-          {/* динамика только ширина прогресса */}
+          
           <div className="progress_fill" style={{ width: `${progress}%` }}>
             <span>{progress}%</span>
           </div>
         </div>
 
-        {/* две кнопки прижаты вниз и разнесены */}
+
         <div className="profile-actions">
           <Link to="/challenge-list" className="btn btn-primary btn-md btn-pill btn-wide-narrow">
             Challenge’s List
