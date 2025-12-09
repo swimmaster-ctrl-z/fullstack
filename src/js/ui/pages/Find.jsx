@@ -34,10 +34,12 @@ export default function Find(){
 
           <div className="card-list">
             {results.map(u => (
-              <div key={u.id} className="card" style={{ display:"flex", alignItems:"center", gap:12 }}>
-                <span className="avatar" style={{ background:u.color, width:46, height:46 }}>{u.nick[0]}</span>
-                <div className="title" style={{ fontSize:18, margin:0 }}>
-                  {u.nick}, {u.age}y
+              <div key={u.id} className="card user-card">
+              <span className="avatar user-avatar" style={{ background: u.color }}>
+                {u.nick[0]}
+              </span>
+              <div className="user-title">
+                {u.nick}, {u.age}y
                 </div>
               </div>
             ))}
