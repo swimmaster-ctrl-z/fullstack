@@ -17,6 +17,8 @@ import Login from "./ui/pages/Login";
 import ChallengePage from "./ui/pages/ChallengePage";
 import CreateChallenge from "./ui/pages/CreateChallenge";
 import ChallengesList from "./ui/pages/ChallengesList";
+import RequireAuth from "./ui/auth/RequireAuth";
+import { AuthProvider } from "./ui/auth/AuthContext";
 
 function ShellLayout() {
   return (
@@ -39,25 +41,35 @@ function AuthLayout() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<AuthLayout />}>
-          <Route path="/login" element={<Login />} />
-        </Route>
-        <Route element={<ShellLayout />}>
-          <Route index element={<Home />} />
-          <Route path="profile" element={<Profile />} />
-          <Route path="find" element={<Find />} />
-          <Route path="search" element={<Find />} />
-          <Route path="settings" element={<Settings />} />
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<AuthLayout />}>
+            <Route path="/login" element={<Login />} />
+          </Route>
+          <Route
+            element={
+              <RequireAuth>
+                <ShellLayout />
+              </RequireAuth>
+            }
+          >
+            <Route index element={<Home />} />
+            <Route path="profile" element={<Profile />} />
+            <Route path="users/:id" element={<Profile />} />
+            <Route path="users/:id/challenge-list" element={<ChallengesList />} />
+            <Route path="find" element={<Find />} />
+            <Route path="search" element={<Find />} />
+            <Route path="settings" element={<Settings />} />
 
-          <Route path="challenge-list" element={<ChallengesList />} />
-          <Route path="create-challenge" element={<CreateChallenge />} />
-          <Route path="challenge" element={<ChallengePage />} />
+            <Route path="challenge-list" element={<ChallengesList />} />
+            <Route path="create-challenge" element={<CreateChallenge />} />
+            <Route path="challenge/:id" element={<ChallengePage />} />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }

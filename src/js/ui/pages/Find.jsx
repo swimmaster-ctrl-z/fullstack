@@ -1,21 +1,42 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 
-
-const USERS = [
-  { id: 1, nick: "Ryan Gosling",  age: 25, color: "#E84B3C" },
-  { id: 2, nick: "Jenna Ortega",  age: 21, color: "#4B5BEF" },
-  { id: 3, nick: "Makar Rasanov", age: 20, color: "#F39C12" },
-  { id: 4, nick: "Amina Khisamova", age: 28, color: "#2ECC71" },
-];
+import { api } from "../../repository/network/api/client";
 
 export default function Find(){
   const [q, setQ] = useState("");
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const results = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    if (!s) return USERS;
-    return USERS.filter(u => u.nick.toLowerCase().includes(s));
+  useEffect(() => {
+    let active = true;
+    const handle = setTimeout(() => {
+      setLoading(true);
+      api
+        .get("/users/", {
+          params: q ? { search: q } : undefined,
+          auth: false,
+        })
+        .then((data) => {
+          if (!active) return;
+          setUsers(Array.isArray(data) ? data : []);
+          setError("");
+        })
+        .catch((err) => {
+          if (!active) return;
+          setError(err?.message || "Не удалось загрузить пользователей");
+        })
+        .finally(() => active && setLoading(false));
+    }, 250);
+
+    return () => {
+      active = false;
+      clearTimeout(handle);
+    };
   }, [q]);
+
+  const results = useMemo(() => users ?? [], [users]);
 
   return (
     <main>
@@ -32,17 +53,26 @@ export default function Find(){
             />
           </div>
 
+          {error ? <div style={{ color: "#b00020" }}>{error}</div> : null}
+
           <div className="card-list">
-            {results.map(u => (
-              <div key={u.id} className="card user-card">
-              <span className="avatar user-avatar" style={{ background: u.color }}>
-                {u.nick[0]}
-              </span>
-              <div className="user-title">
-                {u.nick}, {u.age}y
-                </div>
-              </div>
-            ))}
+            {loading && <div>Loading...</div>}
+            {!loading && results.length === 0 && <div>No users</div>}
+            {results.map(u => {
+              const displayName = u.nickname || u.username;
+              const initials = displayName?.[0] || "?";
+              const name = [u.first_name, u.last_name].filter(Boolean).join(" ").trim();
+              return (
+                <Link key={u.id} to={`/users/${u.id}`} className="card user-card" style={{ textDecoration:"none", color:"inherit", display:"flex", alignItems:"center", gap:12 }}>
+                  <span className="avatar user-avatar" style={{ background: "#6C55E7" }}>
+                    {initials}
+                  </span>
+                  <div className="user-title">
+                    {displayName}{name ? ` (${name})` : ""}
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
 

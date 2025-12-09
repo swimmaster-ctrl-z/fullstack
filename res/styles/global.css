@@ -111,9 +111,12 @@ main{ padding:24px 0 40px; background:#F2F3F7; min-height:100% }
 .form-stack{ display:grid; gap:14px; justify-items:center }
 .field{
   width:100%; max-width:720px;
+  display:block;
+  box-sizing:border-box;
   background:#D9D9D9; border:1px solid #CECECE; border-radius:18px;
   padding:14px 18px; font:inherit; color:#333; outline:none;
 }
+select.field{ appearance:none; }
 .field-xl{ font-size:28px; font-weight:700 }
 .field-area{ min-height:120px; resize:vertical }
 .check{ display:flex; align-items:center; gap:10px; color:#111 }
@@ -148,7 +151,8 @@ body { overflow: hidden; }
 @supports not (height: 100dvh) {
   .layout { height: 100vh; min-height: 100vh; grid-template-columns:96px 1fr;}
 }
-.layout_main, main { height: 100%; overflow: hidden; }
+.layout_main, main { height: 100%; overflow: auto; }
+.scrollable{ overflow:auto; }
 .auth-screen{
   height:100dvh; min-height:100dvh; width:100%;
   display:grid; place-items:center;

@@ -1,16 +1,39 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { api } from "../../repository/network/api/client";
+
 export default function CreateChallenge(){
   const nav = useNavigate();
   const [title, setTitle] = useState("");
   const [weeks, setWeeks] = useState("");
   const [desc, setDesc] = useState("");
   const [priv, setPriv] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    nav("/");
+    setError("");
+    if (!title || !weeks) {
+      setError("Заполните название и период");
+      return;
+    }
+    setLoading(true);
+    try {
+      const payload = {
+        title,
+        desc,
+        duration: Number(weeks),
+        is_private: priv,
+      };
+      const created = await api.post("/challenges/", payload);
+      nav(`/challenge/${created.id}`, { replace: true });
+    } catch (err) {
+      setError(err?.message || "Не удалось создать челлендж");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -28,7 +51,10 @@ export default function CreateChallenge(){
             <input type="checkbox" checked={priv} onChange={(e)=>setPriv(e.target.checked)} />
             <span>Make a private</span>
           </label>
-          <button className="btn btn-success btn-xl" type="submit">Create</button>
+          {error ? <div style={{ color: "#b00020" }}>{error}</div> : null}
+          <button className="btn btn-success btn-xl" type="submit" disabled={loading}>
+            {loading ? "Creating..." : "Create"}
+          </button>
         </form>
       </div>
     </main>

@@ -23,7 +23,8 @@ function Card({ item, onJoin }){
         }
         <Link
           className="btn btn-success btn-comments btn-pill"
-          to={{ pathname: `/challenge` }}
+          to={`/challenge/${item.id}`}
+          state={{ item }}
         >
           View comments
         </Link>
@@ -55,8 +56,12 @@ export default function Home() {
   }, [items, q, sort]);
 
   async function handleJoin(id) {
-    await joinItem(id);
-    setItems(prev => prev.map(x => x.id === id ? { ...x, joined: true } : x));
+    try {
+      await joinItem(id);
+      setItems(prev => prev.map(x => x.id === id ? { ...x, joined: true } : x));
+    } catch (err) {
+      console.error(err);
+    }
   }
 
   return (
@@ -82,7 +87,7 @@ export default function Home() {
 
         <div className="feed">
           {filtered.map(item => (
-            <Card key={item.id} item={item} onJoin={() => handleJoin(item.id)} />
+            <Card key={item.id} item={{ ...item, progress: item.progress ?? 0 }} onJoin={() => handleJoin(item.id)} />
           ))}
         </div>
       </div>
