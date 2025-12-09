@@ -1,0 +1,200 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "author": "Makar Rasanov",
+      "title": "Read 2 books per month",
+      "desc": "It’s harder than look…",
+      "weeks": 4,
+      "joined": false,
+      "createdAt": "2025-10-18T10:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "author": "Jenna Ortega",
+      "title": "Run 20km in 1 week",
+      "desc": "It’s easier than look:)",
+      "weeks": 1,
+      "joined": true,
+      "createdAt": "2025-10-19T09:20:00.000Z"
+    }
+  ],
+  "joins": [
+    {
+      "itemId": 1,
+      "id": 1
+    },
+    {
+      "itemId": 1,
+      "id": 2
+    },
+    {
+      "itemId": 1,
+      "id": 3
+    },
+    {
+      "itemId": 1,
+      "id": 4
+    },
+    {
+      "itemId": 1,
+      "id": 5
+    },
+    {
+      "itemId": 1,
+      "id": 6
+    },
+    {
+      "itemId": 1,
+      "id": 7
+    },
+    {
+      "itemId": 1,
+      "id": 8
+    },
+    {
+      "itemId": 1,
+      "id": 9
+    },
+    {
+      "itemId": 1,
+      "id": 10
+    },
+    {
+      "itemId": 1,
+      "id": 11
+    },
+    {
+      "itemId": 1,
+      "id": 12
+    },
+    {
+      "itemId": 1,
+      "id": 13
+    },
+    {
+      "itemId": 1,
+      "id": 14
+    },
+    {
+      "itemId": 1,
+      "id": 15
+    },
+    {
+      "itemId": 1,
+      "id": 16
+    },
+    {
+      "itemId": 1,
+      "id": 17
+    },
+    {
+      "itemId": 1,
+      "id": 18
+    },
+    {
+      "itemId": 1,
+      "id": 19
+    },
+    {
+      "itemId": 1,
+      "id": 20
+    },
+    {
+      "itemId": 1,
+      "id": 21
+    },
+    {
+      "itemId": 1,
+      "id": 22
+    },
+    {
+      "itemId": 1,
+      "id": 23
+    },
+    {
+      "itemId": 1,
+      "id": 24
+    },
+    {
+      "itemId": 1,
+      "id": 25
+    },
+    {
+      "itemId": 1,
+      "id": 26
+    },
+    {
+      "itemId": 1,
+      "id": 27
+    },
+    {
+      "itemId": 1,
+      "id": 28
+    },
+    {
+      "itemId": 1,
+      "id": 29
+    },
+    {
+      "itemId": 1,
+      "id": 30
+    },
+    {
+      "itemId": 1,
+      "id": 31
+    },
+    {
+      "itemId": 1,
+      "id": 32
+    },
+    {
+      "itemId": 1,
+      "id": 33
+    },
+    {
+      "itemId": 1,
+      "id": 34
+    },
+    {
+      "itemId": 1,
+      "id": 35
+    },
+    {
+      "itemId": 1,
+      "id": 36
+    },
+    {
+      "itemId": 1,
+      "id": 37
+    },
+    {
+      "itemId": 1,
+      "id": 38
+    },
+    {
+      "itemId": 1,
+      "id": 39
+    },
+    {
+      "itemId": 1,
+      "id": 40
+    },
+    {
+      "itemId": 1,
+      "id": 41
+    },
+    {
+      "itemId": 1,
+      "id": 42
+    },
+    {
+      "itemId": 1,
+      "id": 43
+    },
+    {
+      "itemId": 1,
+      "id": 44
+    }
+  ]
+}
