@@ -33,7 +33,7 @@ button, input, select, textarea { font: inherit; }
   border-radius:14px;
   color:#fff; text-decoration:none;
 }
-.side_item *{ text-decoration:none !important; }
+.side_item *{ text-decoration:none }
 .side_item:hover{ background: rgba(255,255,255,.12); }
 .side_item.is-active{ background: rgba(0,0,0,.18); }
 .side_label{ font-size:13px; line-height:1; }
