@@ -1,0 +1,7 @@
+:root{
+    --bg:#0b0b0c; --surf:#121316; --line:#22242a;
+    --text:#f5f7fa; --muted:#a1a6b0;
+    --primary:#3b82f6; --primary-pressed:#2563eb;
+    --r:12px; --gap:16px; --w:1120px;
+    --fs-xxl:40px; --fs-xl:28px; --fs-lg:20px; --fs-md:16px; --fs-sm:14px;
+  }
